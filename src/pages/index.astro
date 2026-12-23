@@ -10,7 +10,7 @@ const activities = [
   },
   {
     name: "learning together",
-    desc: "stuck on something? ask, might someone know.",
+    desc: "stuck on something? ask, someone might know.",
   },
   {
     name: "working together on some projects",
@@ -183,23 +183,32 @@ const memberinfos = {
     </section>
 
     <!-- End -->
-    <section class="px-4 py-24 flex flex-col md:flex-row gap-4 items-center justify-around">
-      <iframe
-        class="w-xs sm:w-sm h-100 border rounded-md"
-        src="https://discord.com/widget?id=1506172088224841878&theme=dark"
-        allowtransparency="true"
-        sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
-      />
-      <div class="flex flex-col gap-4 items-center justify-center">
-        <h2 class="text-4xl font-bold tracking-tight">Ready to join?</h2>
-        <Button
-          class="w-xs sm:w-sm"
-          href="https://discord.gg/7GCehbumej"
-          size="lg"
-        >
-          Join now
-        </Button>
-      </div>
+    <section class="px-4 py-16">
+      <div class="bg-card mx-auto grid max-w-4xl items-center gap-8 rounded-2xl p-8 md:grid-cols-2 ">
+        <div class="space-y-4">
+            <p class="items-start text-muted-foreground">community space</p>
+            <h2 class="text-4xl font-bold tracking-tight p-4">Ready to <span class="text-accent">join</span> ?</h2>
+            <p class="text-muted-foreground">a place to hang out, exchange ideas, and showcase projects without any pressure.</p>
+            <ul class="space-y-1 text-sm">
+              <li><span class="text-accent">+</span> ask without being judged</li>
+              <li><span class="text-accent">+</span> show what you're making</li>
+              <li><span class="text-accent">+</span> no expert level required</li>
+            </ul>
+            <Button
+              class="w-full"
+              href="https://discord.gg/7GCehbumej"
+              size="lg"
+            >
+              Join now
+            </Button>
+          </div>
+          <iframe
+            class="w-xs sm:w-sm h-100 border rounded-md"
+            src="https://discord.com/widget?id=1506172088224841878&theme=dark"
+            allowtransparency="true"
+            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+          />
+        </div>
     </section>
   </main>
 </Layout>
