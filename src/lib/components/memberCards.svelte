@@ -1,47 +1,35 @@
 <script lang="ts">
-  import * as Card from "./ui/card/index.ts";
+  import MemberCard from "./memberCard.svelte";
   import * as Dialog from "./ui/dialog/index.ts";
-  import Badge from "./ui/badge/badge.svelte";
 
-  let { members, memberinfos } = $props();
+  import type { MemberType} from "$lib/types.ts"
+  import Button from "./ui/button/button.svelte";
+
+  let { members }: {members: MemberType[]} = $props();
 </script>
 
-{#each members as member, index}
+{#each members as member}
   <Dialog.Root>
     <Dialog.Trigger>
-      <Card.Root
-        class={`w-88 ${index % 2 == 0 ? "rotate-1" : "-rotate-1"} hover:-translate-y-2 hover:rotate-0 border hover:border-foreground hover:scale-[1.03]`}
-      >
-        <img src={member.image} alt="aaa" />
-        <Card.Header class="text-start">
-          <Card.Title>{member.name}</Card.Title>
-          <Card.Description>{member.desc}</Card.Description>
-          <Card.Action>
-            <Badge>{member.title}</Badge>
-          </Card.Action>
-        </Card.Header>
-        <Card.Content>
-          <p class="text-wrap">{member.text}</p>
-        </Card.Content>
-      </Card.Root>
+      <MemberCard member={member} />
     </Dialog.Trigger>
-    <Dialog.Content>
+    <Dialog.Content class="border border-foreground">
       <Dialog.Header>
-        {#if memberinfos[member.id]}
-          <article>
-            <p><b>name</b>: {memberinfos[member.id].name}</p>
-            <p>
-              <b>aka</b>:
-              <span class="contents">
-                {#each memberinfos[member.id].aka as aka, index}
-                  {aka}{index < memberinfos[member.id].aka.length - 1
-                    ? ", "
-                    : ""}
-                {/each}
-              </span>
-            </p>
-            <p><b>bio</b>: {memberinfos[member.id].bio}</p>
-          </article>
+        {#if member.info}
+          <section class="text-center">
+            <h1 class="font-bold">{member.info.name}</h1>
+            <details class="my-2 text-muted-foreground">
+              <summary class="cursor-pointer">A.K.A.</summary>
+              {#each member.info.aka as aka}
+                <p>{aka}</p>
+              {/each}
+            </details>
+            <p>{member.info.bio}</p>
+            {#if member.info.link}
+              <p class="mt-4 font-bold">Link</p>
+              <Button variant="link" href={member.info.link.url}>{member.info.link.title ?? member.info.link.url}</Button>
+            {/if}
+          </section>
         {:else}
           <p>classified information 🤫</p>
         {/if}

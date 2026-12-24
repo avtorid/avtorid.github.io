@@ -3,7 +3,9 @@ import Layout from "../layouts/Layout.astro";
 import Button from "$lib/components/ui/button/button.svelte";
 import MemberCards from "$lib/components/memberCards.svelte";
 
-const activities = [
+import type { ActivityType, MemberType } from "$lib/types.ts";
+
+const activities: ActivityType[] = [
   {
     name: "chatting",
     desc: "well? just chatting. anything.",
@@ -18,18 +20,34 @@ const activities = [
   },
 ];
 
-const members = [
+const members: MemberType[] = [
   {
     name: "Deni Susanto",
-    id: "avom",
     desc: "avoidofme",
-    title: "wong unique",
-    text: "absurd person, easy to miss.",
+    title: "Observer",
+    text: "eventually, it is sooner or later.",
     image: "https://avatars.githubusercontent.com/u/285938264",
+    info: {
+      name: "Deni Susanto",
+      aka: [
+        "Avom 'avom' Valtz",
+        "Shin 'shin' Inertia",
+        "Dergio 'rho' Rhoderva",
+        "avtor",
+        "avoidofme",
+        "synextro",
+        "lucozky",
+        "itzmyds",
+      ],
+      bio: "10/jul, east java indonesian, memory of a goldfish.",
+      link: {
+        title: "gravatar",
+        url: "https://gravatar.com/avoidofme",
+      },
+    },
   },
   {
     name: "osnvv",
-    id: "osnvv",
     desc: "NAP",
     title: "Procrastinator",
     text: "profesional unemployed 2026",
@@ -37,76 +55,59 @@ const members = [
   },
   {
     name: "Alfred",
-    id: "anotheroom",
     desc: "Another Room",
     title: "lArp tO tHe mAX",
     text: "just doin what i like and acceptable to others",
     image: "https://avatars.githubusercontent.com/u/234094128",
+    info: {
+      name: "Alfred",
+      aka: ["Another Room", "Alfred", "ICAM"],
+      bio: "sleepy man ig?",
+    },
   },
   {
     name: "Haris",
-    id: "glpttl",
     desc: "told.u",
     title: "Unfotogenic",
     text: "Takes nothing, gives nothing",
     image: "https://avatars.githubusercontent.com/u/227399804",
+    info: {
+      name: "Haris",
+      aka: [
+        "insert.myself",
+        "glpttl",
+        "wetarwashere",
+        "told.u",
+        "weird.separator",
+      ],
+      bio: "Wanna dance?",
+    },
   },
   {
     name: "Thio Saputra",
-    id: "flessan",
     desc: "flessan",
     title: "Mecut ey ay",
     text: "Ngecheat itu buruk ya teman-teman",
     image: "https://avatars.githubusercontent.com/u/132740827?v=4",
+    info: {
+      name: "Flessan",
+      aka: ["Fless", "Flethio", "Thio", "Ples"],
+      bio: "Vibe Coding Final Boss",
+    },
   },
   {
     name: "Afkar",
-    id: "Afkar",
     desc: "Afkar.lol",
     title: "Overrated",
     text: "#1 For being delusional",
     image: "https://avatars.githubusercontent.com/u/212886297",
+    info: {
+      name: "Afkar",
+      aka: ["Afkar", "kar"],
+      bio: "#1 For being delusional, a person with zero opsec experience.",
+    },
   },
 ];
-
-const memberinfos = {
-  avom: {
-    name: "Deni Susanto",
-    aka: ["avoidofme", "avtor", "synextro", "rhoderva", "lucozky", "myds"],
-    bio: "I am just a chill guy.",
-  },
-  anotheroom: {
-    name: "Alfred",
-    aka: ["Another Room", "Alfred", "ICAM"],
-    bio: "sleepy man ig?",
-  },
-  glpttl: {
-    name: "Haris",
-    aka: [
-      "insert.myself",
-      "glpttl",
-      "wetarwashere",
-      "told.u",
-      "weird.separator",
-    ],
-    bio: "Wanna dance?",
-  },
-  flessan: {
-    name: "Flessan",
-    aka: ["Fless", "Flethio", "Thio", "Ples"],
-    bio: "Vibe Coding Final Boss",
-  },
-  Afkar: {
-    name: "Afkar",
-    aka: ["Afkar", "kar"],
-    bio: "#1 For being delusional, a person with zero opsec experience.",
-  },
-  placeholder: {
-    name: "Unknown",
-    aka: ["unknown", "nwonknu"],
-    bio: "No peeking",
-  },
-};
 ---
 
 <Layout>
@@ -133,14 +134,14 @@ const memberinfos = {
 
     <!-- About -->
     <section class="px-4 py-24 space-y-4">
-      <h2 class="text-accent text-4xl font-bold tracking-tight"> Who are we?</h2>
+      <h2 class="text-accent text-4xl font-bold tracking-tight">Who are we?</h2>
       <div class="max-w-2xl space-y-3">
         <p>
           AvtorID is a small community of authors, from Indonesia and beyond.
         </p>
         <p>
-          We chat, learn from each other, and build things together. You don't need
-          to be an expert, just curious.
+          We chat, learn from each other, and build things together. You don't
+          need to be an expert, just curious.
         </p>
       </div>
     </section>
@@ -154,7 +155,7 @@ const memberinfos = {
         <p class="text-muted-foreground">The notable members.</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <MemberCards client:load members={members} memberinfos={memberinfos} />
+        <MemberCards client:load members={members} />
       </div>
     </section>
 
@@ -184,31 +185,38 @@ const memberinfos = {
 
     <!-- End -->
     <section class="px-4 py-16">
-      <div class="bg-card mx-auto grid max-w-4xl items-center gap-8 rounded-2xl p-8 md:grid-cols-2 ">
+      <div class="bg-card mx-auto grid max-w-4xl items-center gap-8 rounded-2xl p-8 md:grid-cols-2">
         <div class="space-y-4">
-            <p class="items-start text-muted-foreground">community space</p>
-            <h2 class="md:text-4xl text-3xl font-bold tracking-tight p-4">Ready to <span class="text-accent">join</span> ?</h2>
-            <p class="text-muted-foreground">a place to hang out, exchange ideas, and showcase projects without any pressure.</p>
-            <ul class="space-y-1 text-sm">
-              <li><span class="text-accent">+</span> ask without being judged</li>
-              <li><span class="text-accent">+</span> show what you're making</li>
-              <li><span class="text-accent">+</span> no expert level required</li>
-            </ul>
-            <Button
-              class="w-full"
-              href="https://discord.gg/7GCehbumej"
-              size="lg"
-            >
-              Join now
-            </Button>
-          </div>
-          <iframe
-            class="w-full h-100 border rounded-md"
-            src="https://discord.com/widget?id=1506172088224841878&theme=dark"
-            allowtransparency="true"
-            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
-          />
+          <p class="items-start text-muted-foreground">community space</p>
+          <h2 class="md:text-4xl text-3xl font-bold tracking-tight p-4">
+            Ready to <span class="text-accent">join</span> ?
+          </h2>
+          <p class="text-muted-foreground">
+            a place to hang out, exchange ideas, and showcase projects without
+            any pressure.
+          </p>
+          <ul class="space-y-1 text-sm">
+            <li>
+              <span class="text-accent">+</span> ask without being judged
+            </li>
+            <li>
+              <span class="text-accent">+</span> show what you're making
+            </li>
+            <li>
+              <span class="text-accent">+</span> no expert level required
+            </li>
+          </ul>
+          <Button class="w-full" href="https://discord.gg/7GCehbumej" size="lg">
+            Join now
+          </Button>
         </div>
+        <iframe
+          class="w-full h-100 border rounded-md"
+          src="https://discord.com/widget?id=1506172088224841878&theme=dark"
+          allowtransparency="true"
+          sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+        />
+      </div>
     </section>
   </main>
 </Layout>
