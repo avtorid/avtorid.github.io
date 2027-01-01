@@ -1,110 +1,112 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Button from "$lib/components/ui/button/button.svelte";
-import MemberCards from "$lib/components/memberCards.svelte";
+import { Button } from '@/components/ui/button';
+import Layout from '../layouts/Layout.astro';
 
-import type { ActivityType, MemberType } from "$lib/types.ts";
+import type { ActivityType, MemberType } from '@/lib/types.ts';
+import MemberList from '@/components/memberList';
 
 const activities: ActivityType[] = [
   {
-    name: "chatting",
-    desc: "well? just chatting. anything.",
+    name: 'chatting',
+    desc: 'well? just chatting. anything.',
   },
   {
-    name: "learning together",
-    desc: "stuck on something? ask, someone might know.",
+    name: 'learning together',
+    desc: 'stuck on something? ask, someone might know.',
   },
   {
-    name: "working together on some projects",
-    desc: "like building this site for example.",
+    name: 'working together on some projects',
+    desc: 'like building this site for example.',
   },
 ];
 
 const members: MemberType[] = [
   {
-    name: "Deni Susanto",
-    desc: "avoidofme",
-    title: "Observer",
-    text: "eventually, it is sooner or later.",
-    image: "https://avatars.githubusercontent.com/u/285938264",
+    name: 'Avom Valtz',
+    username: 'avoidofme',
+    title: 'Observer',
+    text: 'eventually, it is sooner or later.',
+    image: 'https://avatars.githubusercontent.com/u/285938264',
     info: {
-      name: "Deni Susanto",
+      name: 'Deni Susanto',
       aka: [
         "Avom 'avom' Valtz",
         "Shin 'shin' Inertia",
         "Dergio 'rho' Rhoderva",
-        "avtor",
-        "avoidofme",
-        "synextro",
-        "lucozky",
-        "itzmyds",
+        'avtor',
+        'avoidofme',
+        'synextro',
+        'lucozky',
+        'itzmyds',
       ],
-      bio: "10/jul, east java indonesian, memory of a goldfish.",
-      link: {
-        title: "gravatar",
-        url: "https://gravatar.com/avoidofme",
-      },
-    },
-  },
-  {
-    name: "osnvv",
-    desc: "NAP",
-    title: "Procrastinator",
-    text: "profesional unemployed 2026",
-    image: "https://avatars.githubusercontent.com/u/280017003",
-  },
-  {
-    name: "Alfred",
-    desc: "Another Room",
-    title: "lArp tO tHe mAX",
-    text: "just doin what i like and acceptable to others",
-    image: "https://avatars.githubusercontent.com/u/234094128",
-    info: {
-      name: "Alfred",
-      aka: ["Another Room", "Alfred", "ICAM"],
-      bio: "sleepy man ig?",
-    },
-  },
-  {
-    name: "Haris",
-    desc: "told.u",
-    title: "Unfotogenic",
-    text: "Takes nothing, gives nothing",
-    image: "https://avatars.githubusercontent.com/u/227399804",
-    info: {
-      name: "Haris",
-      aka: [
-        "insert.myself",
-        "glpttl",
-        "wetarwashere",
-        "told.u",
-        "weird.separator",
+      bio: '10/jul, east java indonesian, memory of a goldfish.',
+      links: [
+        {
+          title: 'github',
+          url: 'https://github.com/avoidofme',
+          icon: 'github',
+        },
+        {
+          title: 'gravatar',
+          url: 'https://gravatar.com/avoidofme',
+          icon: 'gravatar',
+        },
       ],
-      bio: "Wanna dance?",
     },
   },
   {
-    name: "Thio Saputra",
-    desc: "flessan",
-    title: "Mecut ey ay",
-    text: "Ngecheat itu buruk ya teman-teman",
-    image: "https://avatars.githubusercontent.com/u/132740827?v=4",
+    name: 'NAP',
+    username: 'osnvv',
+    title: 'Procrastinator',
+    text: 'profesional unemployed 2026',
+    image: 'https://avatars.githubusercontent.com/u/280017003',
+  },
+  {
+    name: 'Alfred',
+    username: 'anotherroom',
+    title: 'lArp tO tHe mAX',
+    text: 'just doin what i like and acceptable to others',
+    image: 'https://avatars.githubusercontent.com/u/234094128',
     info: {
-      name: "Flessan",
-      aka: ["Fless", "Flethio", "Thio", "Ples"],
-      bio: "Vibe Coding Final Boss",
+      name: 'Alfred',
+      aka: ['Another Room', 'Alfred', 'ICAM'],
+      bio: 'sleepy man ig?',
     },
   },
   {
-    name: "Afkar",
-    desc: "Afkar.lol",
-    title: "Overrated",
-    text: "#1 For being delusional",
-    image: "https://avatars.githubusercontent.com/u/212886297",
+    name: 'Haris',
+    username: 'told.u',
+    title: 'Unfotogenic',
+    text: 'Takes nothing, gives nothing',
+    image: 'https://avatars.githubusercontent.com/u/227399804',
     info: {
-      name: "Afkar",
-      aka: ["Afkar", "kar"],
-      bio: "#1 For being delusional, a person with zero opsec experience.",
+      name: 'Haris',
+      aka: ['insert.myself', 'glpttl', 'wetarwashere', 'told.u', 'weird.separator'],
+      bio: 'Wanna dance?',
+    },
+  },
+  {
+    name: 'Thio Saputra',
+    username: 'flessan',
+    title: 'Mecut ey ay',
+    text: 'Ngecheat itu buruk ya teman-teman',
+    image: 'https://avatars.githubusercontent.com/u/132740827?v=4',
+    info: {
+      name: 'Flessan',
+      aka: ['Fless', 'Flethio', 'Thio', 'Ples'],
+      bio: 'Vibe Coding Final Boss',
+    },
+  },
+  {
+    name: 'Afkar',
+    username: 'afkar.lol',
+    title: 'Overrated',
+    text: '#1 For being delusional',
+    image: 'https://avatars.githubusercontent.com/u/212886297',
+    info: {
+      name: 'Afkar',
+      aka: ['Afkar', 'kar'],
+      bio: '#1 For being delusional, a person with zero opsec experience.',
     },
   },
 ];
@@ -119,16 +121,12 @@ const members: MemberType[] = [
         <h1 class="text-7xl sm:text-8xl md:text-9xl text-accent font-bold tracking-tight leading-16">
           AvtorID
         </h1>
-        <p class="text-md md:text-lg tracking-tight">
-          Let's make a lovely community.
-        </p>
-        <Button
-          class="w-xs sm:w-sm"
-          href="https://discord.gg/7GCehbumej"
-          size="lg"
-        >
-          Join now
-        </Button>
+        <p class="text-md md:text-lg tracking-tight">Let's make a lovely community.</p>
+        <a href="https://discord.gg/7GCehbumej">
+          <Button className="w-xs sm:w-sm" size="lg">
+            Join now
+          </Button>
+        </a>
       </header>
     </div>
 
@@ -136,12 +134,10 @@ const members: MemberType[] = [
     <section class="px-4 py-24 space-y-4">
       <h2 class="text-accent text-4xl font-bold tracking-tight">Who are we?</h2>
       <div class="max-w-2xl space-y-3">
+        <p>AvtorID is a small community of authors, from Indonesia and beyond.</p>
         <p>
-          AvtorID is a small community of authors, from Indonesia and beyond.
-        </p>
-        <p>
-          We chat, learn from each other, and build things together. You don't
-          need to be an expert, just curious.
+          We chat, learn from each other, and build things together. You don't need to be an expert,
+          just curious.
         </p>
       </div>
     </section>
@@ -149,25 +145,17 @@ const members: MemberType[] = [
     <!-- Member -->
     <section class="px-4 py-24 space-y-4">
       <div>
-        <h2 class="text-4xl text-accent font-bold tracking-tight">
-          Get to know
-        </h2>
+        <h2 class="text-4xl text-accent font-bold tracking-tight">Get to know</h2>
         <p class="text-muted-foreground">The notable members.</p>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <MemberCards client:load members={members} />
-      </div>
+      <MemberList client:load members={members} />
     </section>
 
     <!-- Activities -->
     <section class="px-4 py-24 space-y-4">
       <div>
-        <h2 class="text-4xl text-accent font-bold tracking-tight">
-          What are we doing?
-        </h2>
-        <p class="text-muted-foreground">
-          Here are some activity to get you interested.
-        </p>
+        <h2 class="text-4xl text-accent font-bold tracking-tight">What are we doing?</h2>
+        <p class="text-muted-foreground">Here are some activity to get you interested.</p>
       </div>
       <div class="grid gap-4 md:grid-cols-3">
         {activities.map((act, i) => (
@@ -178,9 +166,7 @@ const members: MemberType[] = [
           </section>
         ))}
       </div>
-      <p class="p-6">
-        to be honest we don't know what to do, and so we need you!
-      </p>
+      <p class="p-6">to be honest we don't know what to do, and so we need you!</p>
     </section>
 
     <!-- End -->
@@ -192,8 +178,7 @@ const members: MemberType[] = [
             Ready to <span class="text-accent">join</span> ?
           </h2>
           <p class="text-muted-foreground">
-            a place to hang out, exchange ideas, and showcase projects without
-            any pressure.
+            a place to hang out, exchange ideas, and showcase projects without any pressure.
           </p>
           <ul class="space-y-1 text-sm">
             <li>
@@ -206,9 +191,11 @@ const members: MemberType[] = [
               <span class="text-accent">+</span> no expert level required
             </li>
           </ul>
-          <Button class="w-full" href="https://discord.gg/7GCehbumej" size="lg">
-            Join now
-          </Button>
+          <a href="https://discord.gg/7GCehbumej">
+            <Button className="w-full" size="lg">
+              Join now
+            </Button>
+          </a>
         </div>
         <iframe
           class="w-full h-100 border rounded-md"
