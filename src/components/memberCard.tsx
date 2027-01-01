@@ -51,8 +51,8 @@ const MemberCard = ({ member }: { member: MemberType }) => {
                     <h2 className="text-2xl font-bold">{member.info.name}</h2>
                   </DialogTitle>
                   <DialogDescription>
-                    <details className="mb-4 cursor-pointer">
-                      <summary>A.K.A.</summary>
+                    <details className="mb-4">
+                      <summary className="cursor-pointer">A.K.A.</summary>
                       {member.info.aka.map((aka) => (
                         <p key={aka}>{aka}</p>
                       ))}
