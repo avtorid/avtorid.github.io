@@ -11,7 +11,7 @@ export type MemberInfoType = {
     | {
         title: string;
         url: string;
-      }
+      }[]
     | undefined;
 };
 
