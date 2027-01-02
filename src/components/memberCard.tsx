@@ -75,7 +75,7 @@ const MemberCard = ({ member }: { member: MemberType }) => {
               const Icon = link.icon ? IconMap[link.icon] : null;
               return (
                 <li key={link.title}>
-                  <a href={link.url}>
+                  <a href={link.url} target="_blank" rel="noopener norefferrer">
                     {Icon ? (
                       <Icon />
                     ) : (
