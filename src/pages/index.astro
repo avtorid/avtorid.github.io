@@ -6,129 +6,39 @@ import type { ActivityType, MemberType } from '@/lib/types.ts';
 import MemberList from '@/components/memberList';
 
 const activities: ActivityType[] = [
-  {
-    name: 'chatting',
-    desc: 'well? just chatting. anything.',
-  },
-  {
-    name: 'learning together',
-    desc: 'stuck on something? ask, someone might know.',
-  },
-  {
-    name: 'working together on some projects',
-    desc: 'like building this site for example.',
-  },
+  { name: 'chatting', desc: 'well? just chatting. anything.' },
+  { name: 'learning together', desc: 'stuck on something? ask, someone might know.' },
+  { name: 'working together on some projects', desc: 'like building this site for example.' },
 ];
 
-const members: MemberType[] = [
-  {
-    name: 'Avom Valtz',
-    username: 'avoidofme',
-    title: 'Observer',
-    text: 'eventually, it is sooner or later.',
-    image: 'https://avatars.githubusercontent.com/u/285938264',
-    info: {
-      name: 'Deni Susanto',
-      aka: [
-        "Avom 'avom' Valtz",
-        "Shin 'shin' Inertia",
-        "Dergio 'rho' Rhoderva",
-        'avtor',
-        'avoidofme',
-        'synextro',
-        'lucozky',
-        'itzmyds',
-      ],
-      bio: '10/jul, east java indonesia, self-taught web developer and devsecops.',
-      links: [
-        {
-          title: 'github',
-          url: 'https://github.com/avoidofme',
-          icon: 'github',
-        },
-        {
-          title: 'gravatar',
-          url: 'https://gravatar.com/avoidofme',
-          icon: 'gravatar',
-        },
-      ],
-    },
-  },
-  {
-    name: 'NAP',
-    username: 'osnvv',
-    title: 'Procrastinator',
-    text: 'profesional unemployed 2026',
-    image: 'https://avatars.githubusercontent.com/u/280017003',
-  },
-  {
-    name: 'Alfred',
-    username: 'anotherroom',
-    title: 'lArp tO tHe mAX',
-    text: 'just doin what i like and acceptable to others',
-    image: 'https://avatars.githubusercontent.com/u/234094128',
-    info: {
-      name: 'Alfred',
-      aka: ['Another Room', 'Alfred', 'ICAM'],
-      bio: 'sleepy man ig?',
-      links: [
-        {
-          title: 'github',
-          url: 'https:///github.com/anotheroom1',
-          icon: 'github',
-        },
-      ],
-    },
-  },
-  {
-    name: 'Haris',
-    username: 'told.u',
-    title: 'Unfotogenic',
-    text: 'Takes nothing, gives nothing',
-    image: 'https://avatars.githubusercontent.com/u/227399804',
-    info: {
-      name: 'Haris',
-      aka: ['insert.myself', 'glpttl', 'wetarwashere', 'told.u', 'weird.separator'],
-      bio: 'Wanna dance?',
-    },
-  },
-  {
-    name: 'Thio Saputra',
-    username: 'flessan',
-    title: 'Mecut ey ay',
-    text: 'Vibe Coding Final Boss',
-    image: 'https://avatars.githubusercontent.com/u/132740827?v=4',
-    info: {
-      name: 'Flessan',
-      aka: ['Fless', 'Flethio', 'Thio', 'Ples'],
-      bio: 'Ngecheat itu buruk ya teman-teman',
-      links: [
-        {
-          title: 'github',
-          url: 'https://github.com/flessan',
-          icon: 'github',
-        },
-        {
-          title: 'gravatar',
-          url: 'https://gravatar.com/flethio',
-          icon: 'gravatar',
-        },
-      ],
-    },
-  },
-  {
-    name: 'Afkar',
-    username: 'afkar.lol',
-    title: 'Overrated',
-    text: '#1 For being delusional',
-    image: 'https://avatars.githubusercontent.com/u/212886297',
-    info: {
-      name: 'Afkar',
-      aka: ['Afkar', 'kar'],
-      bio: '#1 For being delusional, a person with zero opsec experience.',
-    },
-  },
-];
+// ─────────────────────────────────────────────────────────────
+// Fetch webring dari jsDelivr (build-time)
+// ─────────────────────────────────────────────────────────────
+const WEBRING_URL =
+  'https://cdn.jsdelivr.net/gh/avtorid/webring@main/webring.json';
+
+const res = await fetch(WEBRING_URL);
+if (!res.ok) throw new Error(`[webring] HTTP ${res.status} from ${WEBRING_URL}`);
+
+const webring = await res.json();
+
+const members: MemberType[] = webring.rings.map((ring: any): MemberType => ({
+  name:     ring.name,
+  username: ring.username,
+  title:    ring.title,
+  text:     ring.bio,
+  image:    ring.image,
+  info: ring.info
+    ? {
+        name:  ring.info.name,
+        aka:   ring.info.aka,
+        bio:   ring.desc,
+        links: ring.info.links,
+      }
+    : undefined,
+}));
+
+console.log(`[webring] loaded ${members.length} members`);
 ---
 
 <Layout>
@@ -142,9 +52,7 @@ const members: MemberType[] = [
         </h1>
         <p class="text-md md:text-lg tracking-tight">Let's make a lovely community.</p>
         <a href="https://discord.gg/7GCehbumej">
-          <Button className="w-xs sm:w-sm" size="lg">
-            Join now
-          </Button>
+          <Button className="w-xs sm:w-sm" size="lg">Join now</Button>
         </a>
       </header>
     </div>
@@ -154,10 +62,7 @@ const members: MemberType[] = [
       <h2 class="text-accent text-4xl font-bold tracking-tight">Who are we?</h2>
       <div class="max-w-2xl space-y-3">
         <p>AvtorID is a small community of authors, from Indonesia and beyond.</p>
-        <p>
-          We chat, learn from each other, and build things together. You don't need to be an expert,
-          just curious.
-        </p>
+        <p>We chat, learn from each other, and build things together. You don't need to be an expert, just curious.</p>
       </div>
     </section>
 
@@ -200,20 +105,12 @@ const members: MemberType[] = [
             a place to hang out, exchange ideas, and showcase projects without any pressure.
           </p>
           <ul class="space-y-1 text-sm">
-            <li>
-              <span class="text-accent">+</span> ask without being judged
-            </li>
-            <li>
-              <span class="text-accent">+</span> show what you're making
-            </li>
-            <li>
-              <span class="text-accent">+</span> no expert level required
-            </li>
+            <li><span class="text-accent">+</span> ask without being judged</li>
+            <li><span class="text-accent">+</span> show what you're making</li>
+            <li><span class="text-accent">+</span> no expert level required</li>
           </ul>
           <a href="https://discord.gg/7GCehbumej">
-            <Button className="w-full" size="lg">
-              Join now
-            </Button>
+            <Button className="w-full" size="lg">Join now</Button>
           </a>
         </div>
         <iframe
